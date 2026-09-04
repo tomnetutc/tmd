@@ -1,4 +1,4 @@
-import { useEffect, useState, useMemo } from "react";
+import { useEffect, useState } from "react";
 import {
   ChartDataProps,
   weekOption,
@@ -24,22 +24,6 @@ import RechartsLineChart from "../../LineChart/LineChart";
 import Select, { SingleValue } from "react-select";
 import { Colors } from "../../Colors";
 import Infobox from '../InfoBox/InfoBox';
-import DiffModeToggle, { ChartDisplayMode } from "../DiffModeToggle";
-
-function toDiffFromAll(chartData: ChartDataProps): ChartDataProps {
-  const allDataset = chartData.datasets.find((ds) => ds.label === "All");
-  if (!allDataset) return chartData;
-  return {
-    labels: chartData.labels,
-    datasets: chartData.datasets.map((ds) => ({
-      ...ds,
-      data: ds.data.map((value, i) => {
-        const allValue = allDataset.data[i] ?? 0;
-        return parseFloat((value - allValue).toFixed(1));
-      }),
-    })),
-  };
-}
 
 interface CrossSegmentAnalysisProps {
   menuSelectedOptions: Option[][];
@@ -93,23 +77,7 @@ const CrossSegmentAnalysis: React.FC<CrossSegmentAnalysisProps> = ({
   const [chartTitle, setChartTitle] = useState<string>(
     "Average number of trips per person"
   );
-  const [displayMode, setDisplayMode] = useState<ChartDisplayMode>('actual');
 
-  useEffect(() => {
-    setDisplayMode('actual');
-  }, [analysisType]);
-
-  const displayedChartData = useMemo(
-    () => (displayMode === 'diffFromAll' ? toDiffFromAll(ChartData) : ChartData),
-    [ChartData, displayMode]
-  );
-
-  const isDiffMode = displayMode === 'diffFromAll';
-  const diffSuffix = " — difference relative to all";
-  const displayedChartTitle = isDiffMode ? `${chartTitle}${diffSuffix}` : chartTitle;
-  const baseYAxisLabel = analysisType.value === "NumberTrips" ? "Number of trips" : "Duration (minutes)";
-  const displayedYAxisLabel = isDiffMode ? `${baseYAxisLabel}${diffSuffix}` : baseYAxisLabel;
-  const displayedYAxisDomain: [number | string, number | string] = isDiffMode ? ['auto', 'auto'] : [0, 'auto'];
 
   useEffect(() => {
     const allOption = TravelModeOptions.find(option => option.label === "All");
@@ -264,20 +232,16 @@ const CrossSegmentAnalysis: React.FC<CrossSegmentAnalysisProps> = ({
                 }))}
               removeProfile={(index: number) => onProfileRemove(index)}
               title="Segments"
-              segmentColors={Colors}
             />
             <Infobox>
               <p>Add up to four additional user-defined segments using the segmentation menu above to compare and display their patterns.</p>
             </Infobox>
           </div>
           <div className="chart-container-1">
-            <DiffModeToggle mode={displayMode} onChange={setDisplayMode} />
             <RechartsLineChart
-              chartData={displayedChartData}
-              title={displayedChartTitle}
+              chartData={ChartData}
+              title={chartTitle}
               showLegend={true}
-              yAxisLabel={displayedYAxisLabel}
-              yAxisDomain={displayedYAxisDomain}
             />
           <Infobox>
             <p>
