@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useEffect, useState, useMemo } from "react";
 import {
   ChartDataProps,
   weekOption,
@@ -24,6 +24,22 @@ import Select, { SingleValue } from "react-select";
 import { Colors } from "../../Colors";
 import CustomOption from "./ToolTipOptionSingleSelect";
 import Infobox from '../InfoBox/InfoBox';
+import DiffModeToggle, { ChartDisplayMode } from "../DiffModeToggle";
+
+function toDiffFromAll(chartData: ChartDataProps): ChartDataProps {
+  const allDataset = chartData.datasets.find((ds) => ds.label === "All");
+  if (!allDataset) return chartData;
+  return {
+    labels: chartData.labels,
+    datasets: chartData.datasets.map((ds) => ({
+      ...ds,
+      data: ds.data.map((value, i) => {
+        const allValue = allDataset.data[i] ?? 0;
+        return parseFloat((value - allValue).toFixed(1));
+      }),
+    })),
+  };
+}
 
 interface CrossSegmentAnalysisProps {
   menuSelectedOptions: Option[][];
@@ -64,6 +80,20 @@ const CrossSegmentAnalysis: React.FC<CrossSegmentAnalysisProps> = ({
     label: "Number of trips",
     value: "NumberTrips",
   });
+  const [displayMode, setDisplayMode] = useState<ChartDisplayMode>('actual');
+
+  const displayedChartData = useMemo(
+    () => (displayMode === 'diffFromAll' ? toDiffFromAll(chartData) : chartData),
+    [chartData, displayMode]
+  );
+
+  const isDiffMode = displayMode === 'diffFromAll';
+  const diffSuffix = " — difference relative to all";
+  const baseChartTitle = "Share of day pattern by segment";
+  const displayedChartTitle = isDiffMode ? `${baseChartTitle}${diffSuffix}` : baseChartTitle;
+  const baseYAxisLabel = "%";
+  const displayedYAxisLabel = isDiffMode ? `${baseYAxisLabel}${diffSuffix}` : baseYAxisLabel;
+  const displayedYAxisDomain: [number | string, number | string] = isDiffMode ? ['auto', 'auto'] : [0, 'auto'];
 
   const incrementProgress = (value: number) => {
     setProgress((prev) => Math.min(prev + value, 100));
@@ -183,17 +213,20 @@ const CrossSegmentAnalysis: React.FC<CrossSegmentAnalysisProps> = ({
                 }))}
               removeProfile={(index: number) => onProfileRemove(index)}
               title="Segments"
+              segmentColors={Colors}
             />
             <Infobox>
               <p>Add up to four additional user-defined segments using the segmentation menu above to compare and display their patterns.</p>
             </Infobox>
           </div>
           <div className="chart-container-1">
+            <DiffModeToggle mode={displayMode} onChange={setDisplayMode} />
             <RechartsLineChart
-              chartData={chartData}
-              title="Share of day pattern by segment"
+              chartData={displayedChartData}
+              title={displayedChartTitle}
               showLegend={true}
-              yAxisLabel="%"
+              yAxisLabel={displayedYAxisLabel}
+              yAxisDomain={displayedYAxisDomain}
             />
             <Infobox>
               <p>Shows the percent of individuals following a specific day pattern over time for selected segment(s). A day pattern represents the sequence of trips an individual takes throughout the day, with all patterns starting and ending at home for trip makers. Use the dropdown menu above to select a day pattern and view its shares across years for selected segment(s). The menu shows Home&gt;Work&gt;Home as the default and includes the 30 most common day patterns since 2003.</p>

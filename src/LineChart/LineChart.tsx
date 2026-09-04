@@ -64,7 +64,8 @@ const RechartsLineChart: React.FC<{
   title: string;
   showLegend: boolean;
   yAxisLabel?: string;
-}> = ({ chartData, title, showLegend, yAxisLabel }) => {
+  yAxisDomain?: [number | string, number | string];
+}> = ({ chartData, title, showLegend, yAxisLabel, yAxisDomain = [0, "auto"] }) => {
   // Validate & fallback
   const hasValidData =
     chartData &&
@@ -161,7 +162,7 @@ const RechartsLineChart: React.FC<{
                 position: "insideLeft",
                 offset: 21,
               }}
-              domain={[0, "auto"]}
+              domain={yAxisDomain}
               tick={{ fontSize: 13, fontFamily: "sans-serif" }}
             />
             <Tooltip formatter={tooltipFormatter} />

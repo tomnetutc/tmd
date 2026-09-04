@@ -11,7 +11,7 @@ import BtwYearMenu from "../components/ZeroTripMaking/BtwYearMenu";
 import CrossSegmentMenu from "../components/ZeroTripMaking/CrossSegmentMenu";
 import BtwYearAnalysis from "../components/ZeroTripMaking/BtwYearAnalysis";
 import CrossSegmentAnalysis from "../components/ZeroTripMaking/CrossSegmentAnalysis";
-import CrossSegmentTopMenu from "../components/CrossSegmentTopMenu";
+import CrossSegmentAttributeMenu from "../components/CrossSegmentMenu";
 import LoadingOverlay from "../components/LoadingOverlay";
 import CircularProgress from "../CircularprogressBar";
 
@@ -91,15 +91,9 @@ export default function ZeroTripMaking(): JSX.Element {
     });
   }, []);
 
-  const handleCrossSegmentOptionSubmit = useCallback(
-    (selectedOption: Option[]) => {
-      setCrossSegmentSelectedOptions((prevOptions) => {
-        const updatedOptions = [
-          ...prevOptions,
-          selectedOption.filter(Boolean) as Option[],
-        ];
-        return updatedOptions;
-      });
+  const handleCrossSegmentMenuChange = useCallback(
+    (options: Option[][]) => {
+      setCrossSegmentSelectedOptions(options);
     },
     []
   );
@@ -124,9 +118,8 @@ export default function ZeroTripMaking(): JSX.Element {
       <div className="content-wrapper">
         <div className="content-wrapper">
           {selections.analysisTypeValue?.value === "crosssegment" ? (
-            <CrossSegmentTopMenu
-              filterOptionsForTelework={false}
-              onSubmit={handleCrossSegmentOptionSubmit}
+            <CrossSegmentAttributeMenu
+              onOptionChange={handleCrossSegmentMenuChange}
               crossSegmentSelections={crossSegmentSelectedOptions}
             />
           ) : (

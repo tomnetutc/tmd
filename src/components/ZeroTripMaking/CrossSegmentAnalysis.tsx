@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useEffect, useState, useMemo } from "react";
 import {
   ChartDataProps,
   weekOption,
@@ -21,6 +21,22 @@ import SampleSizeTable from "../../SampleSizeTable";
 import RechartsLineChart from "../../LineChart/LineChart";
 import { Colors } from "../../Colors";
 import Infobox from '../InfoBox/InfoBox';
+import DiffModeToggle, { ChartDisplayMode } from "../DiffModeToggle";
+
+function toDiffFromAll(chartData: ChartDataProps): ChartDataProps {
+  const allDataset = chartData.datasets.find((ds) => ds.label === "All");
+  if (!allDataset) return chartData;
+  return {
+    labels: chartData.labels,
+    datasets: chartData.datasets.map((ds) => ({
+      ...ds,
+      data: ds.data.map((value, i) => {
+        const allValue = allDataset.data[i] ?? 0;
+        return parseFloat((value - allValue).toFixed(1));
+      }),
+    })),
+  };
+}
 
 interface CrossSegmentAnalysisProps {
   menuSelectedOptions: Option[][];
@@ -56,6 +72,19 @@ const CrossSegmentAnalysis: React.FC<CrossSegmentAnalysisProps> = ({
   const [chartTitle, setChartTitle] = useState<string>(
     "Percent of zero-trip makers"
   );
+  const [displayMode, setDisplayMode] = useState<ChartDisplayMode>('actual');
+
+  const displayedChartData = useMemo(
+    () => (displayMode === 'diffFromAll' ? toDiffFromAll(ChartData) : ChartData),
+    [ChartData, displayMode]
+  );
+
+  const isDiffMode = displayMode === 'diffFromAll';
+  const diffSuffix = " — difference relative to all";
+  const displayedChartTitle = isDiffMode ? `${chartTitle}${diffSuffix}` : chartTitle;
+  const baseYAxisLabel = "% of zero-trip makers";
+  const displayedYAxisLabel = isDiffMode ? `${baseYAxisLabel}${diffSuffix}` : baseYAxisLabel;
+  const displayedYAxisDomain: [number | string, number | string] = isDiffMode ? ['auto', 'auto'] : [0, 'auto'];
 
   const incrementProgress = (value: number) => {
     setProgress((prev) => Math.min(prev + value, 100));
@@ -157,16 +186,19 @@ const CrossSegmentAnalysis: React.FC<CrossSegmentAnalysisProps> = ({
                   }))}
                 removeProfile={(index: number) => onProfileRemove(index)}
                 title="Segments"
+                segmentColors={Colors}
               />
             <Infobox>
               <p>Add up to four additional user-defined segments using the segmentation menu above to compare and display their patterns.</p>
             </Infobox>
             </div>
             <div className="chart-container-1">
+              <DiffModeToggle mode={displayMode} onChange={setDisplayMode} />
               <RechartsLineChart
-                chartData={ChartData}
-                title={chartTitle}
-                yAxisLabel="%"
+                chartData={displayedChartData}
+                title={displayedChartTitle}
+                yAxisLabel={displayedYAxisLabel}
+                yAxisDomain={displayedYAxisDomain}
                 showLegend={true}
               />
             <Infobox>
