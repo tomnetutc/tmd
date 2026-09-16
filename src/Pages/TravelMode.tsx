@@ -12,7 +12,7 @@ import BtwYearMenu from "../components/TravelMode/BtwYearMenu";
 import CrossSegmentMenu from "../components/TravelMode/CrossSegmentMenu";
 import BtwYearAnalysis from "../components/TravelMode/BtwYearAnalysis";
 import CrossSegmentAnalysis from "../components/TravelMode/CrossSegmentAnalysis";
-import CrossSegmentTopMenu from "../components/CrossSegmentTopMenu";
+import CrossSegmentAttributeMenu from "../components/CrossSegmentMenu";
 import TripLevelMenu from "../components/TravelMode/TripLevelMenu";
 import TripLevelAnalysis from "../components/TravelMode/TripLevelAnalysis";
 import LoadingOverlay from "../components/LoadingOverlay";
@@ -118,15 +118,9 @@ export default function TravelMode(): JSX.Element {
     });
   }, []);
 
-  const handleCrossSegmentOptionSubmit = useCallback(
-    (selectedOption: Option[]) => {
-      setCrossSegmentSelectedOptions((prevOptions) => {
-        const updatedOptions = [
-          ...prevOptions,
-          selectedOption.filter(Boolean) as Option[],
-        ];
-        return updatedOptions;
-      });
+  const handleCrossSegmentMenuChange = useCallback(
+    (options: Option[][]) => {
+      setCrossSegmentSelectedOptions(options);
     },
     []
   );
@@ -168,9 +162,8 @@ export default function TravelMode(): JSX.Element {
         {currAnalysisLevel?.value === "person" ? (
           <div className="content-wrapper">
             {selections.analysisTypeValue?.value === "crosssegment" ? (
-              <CrossSegmentTopMenu
-                filterOptionsForTelework={false}
-                onSubmit={handleCrossSegmentOptionSubmit}
+              <CrossSegmentAttributeMenu
+                onOptionChange={handleCrossSegmentMenuChange}
                 crossSegmentSelections={crossSegmentSelectedOptions}
               />
             ) : (

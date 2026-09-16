@@ -1,4 +1,5 @@
 import React, { useState, useEffect, useRef, useCallback } from 'react';
+import { createPortal } from 'react-dom';
 import { Option } from './Types';
 import { groupedOptions, TravelDataProvider } from './utils/Helpers';
 import FilterChipDetails from './components/FilterChipDetails/FilterChipDetails';
@@ -146,7 +147,6 @@ const TopMenu: React.FC<{
     setModalSels({});
     setAppliedSels({});
     onOptionChange([]);
-    closeModal();
   };
 
   const removeChip = (groupLabel: string) => {
@@ -242,7 +242,7 @@ const TopMenu: React.FC<{
         </div>
       </div>
 
-      {isOpen && (
+      {isOpen && createPortal(
         <div
           className="fm-backdrop"
           onClick={e => { if (e.target === e.currentTarget) closeModal(); }}
@@ -321,12 +321,13 @@ const TopMenu: React.FC<{
                   disabled={hasEmptyModal}
                   title={hasEmptyModal ? 'Select at least one option per dimension' : undefined}
                 >
-                  Done ✓
+                  Apply ✓
                 </button>
               </div>
             </div>
           </div>
-        </div>
+        </div>,
+        document.body
       )}
     </>
   );

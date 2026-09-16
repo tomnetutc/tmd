@@ -18,7 +18,7 @@ import BtwYearMenu from "../components/DayPattern/BtwYearMenu";
 import BtwYearAnalysis from "../components/DayPattern/BtwYearAnalysis";
 import CrossSegmentMenu from "../components/DayPattern/CrossSegmentMenu";
 import CrossSegmentAnalysis from "../components/DayPattern/CrossSegmentAnalysis";
-import CrossSegmentTopMenu from "../components/CrossSegmentTopMenu";
+import CrossSegmentAttributeMenu from "../components/CrossSegmentMenu";
 import CircularProgress from "../CircularprogressBar";
 
 interface Selections {
@@ -124,15 +124,9 @@ export default function DayPattern(): JSX.Element {
     });
   }, []);
 
-  const handleCrossSegmentOptionSubmit = useCallback(
-    (selectedOption: Option[]) => {
-      setCrossSegmentSelectedOptions((prevOptions) => {
-        const updatedOptions = [
-          ...prevOptions,
-          selectedOption.filter(Boolean) as Option[],
-        ];
-        return updatedOptions;
-      });
+  const handleCrossSegmentMenuChange = useCallback(
+    (options: Option[][]) => {
+      setCrossSegmentSelectedOptions(options);
     },
     []
   );
@@ -191,9 +185,8 @@ export default function DayPattern(): JSX.Element {
       case "crosssegment":
         return (
           <>
-            <CrossSegmentTopMenu
-              filterOptionsForTelework={false}
-              onSubmit={handleCrossSegmentOptionSubmit}
+            <CrossSegmentAttributeMenu
+              onOptionChange={handleCrossSegmentMenuChange}
               crossSegmentSelections={crossSegmentSelectedOptions}
             />
 

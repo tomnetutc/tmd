@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useEffect, useState, useMemo } from "react";
 import {
   ChartDataProps,
   weekOption,
@@ -21,6 +21,7 @@ import SampleSizeTable from "../../SampleSizeTable";
 import RechartsLineChart from "../../LineChart/LineChart";
 import { Colors } from "../../Colors";
 import Infobox from '../InfoBox/InfoBox';
+import DiffModeToggle, { ChartDisplayMode } from '../DiffModeToggle';
 
 interface CrossSegmentAnalysisProps {
   menuSelectedOptions: Option[][];
@@ -56,6 +57,7 @@ const CrossSegmentAnalysis: React.FC<CrossSegmentAnalysisProps> = ({
   const [chartTitle, setChartTitle] = useState<string>(
     "Percent of zero-trip makers"
   );
+  const [displayMode, setDisplayMode] = useState<ChartDisplayMode>('actual');
 
   const incrementProgress = (value: number) => {
     setProgress((prev) => Math.min(prev + value, 100));
@@ -143,12 +145,41 @@ const CrossSegmentAnalysis: React.FC<CrossSegmentAnalysisProps> = ({
     return () => clearInterval(progressInterval);
   }, [menuSelectedOptions, selections, toggleState]);
 
+  function toDiffFromAll(data: ChartDataProps): ChartDataProps {
+    const allDataset = data.datasets.find(ds => ds.label === 'All');
+    if (!allDataset) return data;
+    return {
+      labels: data.labels,
+      datasets: data.datasets.map(ds => ({
+        ...ds,
+        data: ds.data.map((value, i) => {
+          const allValue = allDataset.data[i] ?? 0;
+          return parseFloat((value - allValue).toFixed(2));
+        }),
+      })),
+    };
+  }
+
+  const displayedChartData = useMemo(
+    () => displayMode === 'diffFromAll' ? toDiffFromAll(ChartData) : ChartData,
+    [ChartData, displayMode]
+  );
+
+  const yAxisLabel = displayMode === 'diffFromAll'
+    ? '% of zero-trip makers — difference relative to all'
+    : '% of zero-trip makers';
+  const yAxisDomain: [number | string, number | string] =
+    displayMode === 'diffFromAll' ? ['auto', 'auto'] : [0, 'auto'];
+  const displayedTitle = displayMode === 'diffFromAll'
+    ? `${chartTitle} — difference relative to all`
+    : chartTitle;
+
   return (
     <>
       <div style={{ position: "relative" }}>
         <div className="home">
           <div className="chart-wrapper">
-            <div className="chart-container-1">
+            <div className="chart-container-1 segments-container">
               <ProfileCards
                 profileList={menuSelectedOptions
                   .filter((optionsArray) => optionsArray.length > 0)
@@ -157,16 +188,19 @@ const CrossSegmentAnalysis: React.FC<CrossSegmentAnalysisProps> = ({
                   }))}
                 removeProfile={(index: number) => onProfileRemove(index)}
                 title="Segments"
+                segmentColors={Colors}
               />
             <Infobox>
               <p>Add up to four additional user-defined segments using the segmentation menu above to compare and display their patterns.</p>
             </Infobox>
             </div>
             <div className="chart-container-1">
+              <DiffModeToggle mode={displayMode} onChange={setDisplayMode} />
               <RechartsLineChart
-                chartData={ChartData}
-                title={chartTitle}
-                yAxisLabel="%"
+                chartData={displayedChartData}
+                title={displayedTitle}
+                yAxisLabel={yAxisLabel}
+                yAxisDomain={yAxisDomain}
                 showLegend={true}
               />
             <Infobox>
