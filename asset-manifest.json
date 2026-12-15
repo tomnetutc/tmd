@@ -1,7 +1,7 @@
 {
   "files": {
     "main.css": "/tmd/static/css/main.14becad5.css",
-    "main.js": "/tmd/static/js/main.daa68ad7.js",
+    "main.js": "/tmd/static/js/main.7a8b1da9.js",
     "static/js/206.29e9e9fc.chunk.js": "/tmd/static/js/206.29e9e9fc.chunk.js",
     "static/media/SVGLogo.svg": "/tmd/static/media/SVGLogo.10877a8d6a8227f615b4eb80df2e7640.svg",
     "static/media/TravelModeLogo.svg": "/tmd/static/media/TravelModeLogo.0fa30e5af4a40090ff8dc87c9f0c5cb7.svg",
@@ -18,9 +18,9 @@
     "static/media/tbd.png": "/tmd/static/media/tbd.87218437eb2c8eab3ecd.png",
     "static/media/plmokhtarian.webp": "/tmd/static/media/plmokhtarian.263543767058fcd76a50.webp",
     "static/media/ZeroTripLogo.svg": "/tmd/static/media/ZeroTripLogo.0ad108bf96f9aacf0412be5941b24c2c.svg",
-    "static/media/ibatur.jpg": "/tmd/static/media/ibatur.7609cb8082a7ecf6b27c.jpg",
     "static/media/DayPatternLogo.svg": "/tmd/static/media/DayPatternLogo.f6ffeebd6481462b3013fe39b27800dc.svg",
     "static/media/cchen.jpeg": "/tmd/static/media/cchen.4df3ef3eb7b58cf94a65.jpeg",
+    "static/media/ibatur.jpg": "/tmd/static/media/ibatur.206fd92552f33970f0c3.jpg",
     "static/media/HowItWorksLogo.svg": "/tmd/static/media/HowItWorksLogo.a6817e85aba56bc567dd17f1b389f60b.svg",
     "static/media/MultiLevelAnalysisLogo.svg": "/tmd/static/media/MultiLevelAnalysisLogo.92a709e2b00079d1626f160f29b73d7c.svg",
     "static/media/LogoSVG.svg": "/tmd/static/media/LogoSVG.863fa7aeec55ccc776c724e862f4673f.svg",
@@ -31,6 +31,6 @@
   },
   "entrypoints": [
     "static/css/main.14becad5.css",
-    "static/js/main.daa68ad7.js"
+    "static/js/main.7a8b1da9.js"
   ]
 }
