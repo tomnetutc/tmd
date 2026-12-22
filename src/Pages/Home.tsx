@@ -1,7 +1,7 @@
 import { HeaderContent } from "../components/Home/HeaderContent";
 import "../css/App.css";
 import { HomepageNavbar } from "../HomepageNavbar";
-import { DayPatternDataProvider, TravelDataProvider, TripLevelDataProvider, useDocumentTitle } from "../utils/Helpers";
+import { TravelDataProvider, useDocumentTitle } from "../utils/Helpers";
 import { useEffect } from "react";
 import { HomeIcons } from "../components/Home/HomeIcons";
 import { HomeFeatures } from "../components/Home/HomeFeatures";
@@ -13,11 +13,9 @@ export function Home(): JSX.Element {
     useDocumentTitle('Home');
 
     useEffect(() => {
-        Promise.all([
-            TravelDataProvider.getInstance().loadData(),
-            TripLevelDataProvider.getInstance().loadData(),
-            DayPatternDataProvider.getInstance().loadData()
-        ]).catch(console.error);
+        // Warm only the person-level data used by the default Trip Purpose page; trip-level and
+        // day-pattern data load when those views are opened (keeps phones and Safari responsive).
+        TravelDataProvider.getInstance().loadData().catch(console.error);
     }, []); // Adding dependency array to avoid multiple calls
 
     return (

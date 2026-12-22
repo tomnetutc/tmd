@@ -2,7 +2,7 @@ import { Content } from "../components/About/Content";
 import "../App.css";
 import { Container, Nav } from "react-bootstrap";
 import { HomepageNavbar } from "../HomepageNavbar";
-import { DayPatternDataProvider,TripLevelDataProvider, TravelDataProvider, useDocumentTitle } from "../utils/Helpers";
+import { TravelDataProvider, useDocumentTitle } from "../utils/Helpers";
 import { useEffect } from "react";
 import { Sidebar } from "../components/About/Sidebar"
 import Footer from "../components/Footer"
@@ -14,11 +14,9 @@ export function About(): JSX.Element {
     useDocumentTitle('About');
 
     useEffect(() => {
-        Promise.all([
-            TravelDataProvider.getInstance().loadData(),
-            TripLevelDataProvider.getInstance().loadData(),
-            DayPatternDataProvider.getInstance().loadData()
-        ]).catch(console.error);
+        // Warm only the person-level data used by the default Trip Purpose page; trip-level and
+        // day-pattern data load when those views are opened (keeps phones and Safari responsive).
+        TravelDataProvider.getInstance().loadData().catch(console.error);
     });
 
     return (
