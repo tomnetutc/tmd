@@ -1,3 +1,9 @@
+# The Mobility Dashboard (TMD)
+
+Live site: https://tomnetutc.github.io/tmd/
+
+**Deploying:** the data files are stored in Git LFS. Run `git lfs pull` first, then publish only with `npm run deploy`, which stops if any data file is a placeholder or incomplete. Details are in [CLAUDE.md](CLAUDE.md).
+
 # Getting Started with Create React App
 
 This project was bootstrapped with [Create React App](https://github.com/facebook/create-react-app).

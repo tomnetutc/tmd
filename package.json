@@ -39,8 +39,9 @@
     "web-vitals": "^2.1.4"
   },
   "scripts": {
-    "predeploy": "npm run build",
-    "deploy": "gh-pages -d build",
+    "check-data": "node scripts/check-data.js public",
+    "predeploy": "npm run check-data && npm run build",
+    "deploy": "node scripts/check-data.js build && gh-pages -d build",
     "start": "react-scripts start",
     "build": "react-scripts build",
     "test": "react-scripts test",
