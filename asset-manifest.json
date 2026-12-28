@@ -1,7 +1,7 @@
 {
   "files": {
-    "main.css": "/tmd/static/css/main.14becad5.css",
-    "main.js": "/tmd/static/js/main.7a8b1da9.js",
+    "main.css": "/tmd/static/css/main.725f9b34.css",
+    "main.js": "/tmd/static/js/main.bb14c8df.js",
     "static/js/206.29e9e9fc.chunk.js": "/tmd/static/js/206.29e9e9fc.chunk.js",
     "static/media/SVGLogo.svg": "/tmd/static/media/SVGLogo.10877a8d6a8227f615b4eb80df2e7640.svg",
     "static/media/TravelModeLogo.svg": "/tmd/static/media/TravelModeLogo.0fa30e5af4a40090ff8dc87c9f0c5cb7.svg",
@@ -30,7 +30,7 @@
     "index.html": "/tmd/index.html"
   },
   "entrypoints": [
-    "static/css/main.14becad5.css",
-    "static/js/main.7a8b1da9.js"
+    "static/css/main.725f9b34.css",
+    "static/js/main.bb14c8df.js"
   ]
 }
