@@ -1,6 +1,7 @@
 import React, { useEffect } from "react";
 import { HashRouter, Routes, Route, Navigate } from "react-router-dom"; // Import BrowserRouter
 import "./App.css";
+import "./css/mobile.css";
 import TravelPurpose from "./Pages/TravelPurpose";
 import TravelMode from "./Pages/TravelMode";
 import ZeropTripMaking from "./Pages/ZeroTripMaking";
